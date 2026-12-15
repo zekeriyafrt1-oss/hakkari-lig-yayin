@@ -1,5 +1,4 @@
-import 'dart:io' show Platform;
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -18,7 +17,7 @@ class BroadcastScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final android = Platform.isAndroid;
+    final android = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
